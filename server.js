@@ -11,11 +11,16 @@ const app = express();
 
 app.use(express.json());
 
-
 dotenv.config();
 
 app.use(express.json());
-app.use(cors());
+app.use(
+  cors({
+    origin: ["https://scriptguru-frontend.vercel.app", "http://localhost:5173"],
+    methods: "GET,POST,PUT,DELETE",
+    credentials: true,
+  })
+);
 
 connectDB();
 
